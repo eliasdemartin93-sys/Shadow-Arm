@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 namespace ShadowArm
@@ -8,11 +7,18 @@ namespace ShadowArm
         public SkinnedMeshRenderer playerRenderer;
         public SkinnedMeshRenderer shadowArmRenderer;
 
+        private void Start()
+        {
+            CopyAppearance();
+        }
+
         public void CopyAppearance()
         {
-            if (playerRenderer == null ||
-                shadowArmRenderer == null)
+            if (playerRenderer == null || shadowArmRenderer == null)
+            {
+                Debug.LogWarning("Shadow Arm appearance is missing a renderer!");
                 return;
+            }
 
             shadowArmRenderer.sharedMaterials =
                 playerRenderer.sharedMaterials;
